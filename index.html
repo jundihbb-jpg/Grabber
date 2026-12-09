@@ -3,373 +3,419 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f3f8f5">
-<title>Rain & Event Tracker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f6f4">
+<title>Field Notes | Grab Operations</title>
 
 <style>
 :root {
-  --bg: #f3f8f5;
-  --surface: #ffffff;
-  --ink: #172b22;
-  --muted: #77877d;
-  --line: #e1ebe4;
-  --blue: #00a650;
-  --blue-soft: #e8f7ef;
-  --green: #008a45;
-  --green-soft: #e5f5eb;
-  --red: #b83c3c;
-  --red-soft: #fff0ef;
-  --radius: 20px;
+  --green: #006b50;
+  --green2: #008b61;
+  --light-green: #eaf3ef;
+  --bg: #f4f6f4;
+  --white: #fff;
+  --text: #17251f;
+  --muted: #89948e;
+  --line: #e9eeea;
+  --red: #c65a5a;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont,
+  "Segoe UI", sans-serif;
+}
 
 body {
   margin: 0;
-  padding: 22px 15px 40px;
   background: var(--bg);
-  color: var(--ink);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
   -webkit-font-smoothing: antialiased;
 }
 
-button, input, select, textarea { font: inherit; }
+button, input, select, textarea {
+  font: inherit;
+}
 
 .container {
   width: 100%;
-  max-width: 620px;
-  margin: 0 auto;
+  max-width: 520px;
+  margin: auto;
+  padding: 24px 18px 40px;
 }
 
-.topline {
+/* HEADER */
+
+.header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin: 3px 2px 16px;
+  margin-bottom: 28px;
 }
 
-.brand {
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: .12em;
-  color: var(--green);
-  text-transform: uppercase;
+.logo {
+  color: var(--green2);
+  font-size: 15px;
+  font-weight: 850;
+  letter-spacing: 2px;
 }
 
-.today {
+.date-label {
   font-size: 12px;
-  color: var(--muted);
+  color: #7d8981;
+  font-weight: 600;
 }
 
-.card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 21px;
-  margin-bottom: 15px;
-  box-shadow: 0 8px 28px rgba(31,48,77,.045);
+/* INTRO */
+
+.intro {
+  margin-bottom: 22px;
+}
+
+.kicker {
+  color: var(--green2);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
 }
 
 h1 {
-  font-size: clamp(24px, 6vw, 30px);
-  letter-spacing: -.045em;
-  line-height: 1.1;
-  margin: 0 0 8px;
+  font-size: 29px;
+  line-height: 1.13;
+  letter-spacing: -1.3px;
+  margin: 0;
+  font-weight: 850;
 }
 
-.subtitle {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.55;
-  margin: 0 0 19px;
+.description {
+  color: #7c8981;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 10px 0 0;
 }
+
+/* CARD */
+
+.card {
+  background: white;
+  border: 1px solid #edf0ed;
+  border-radius: 17px;
+  padding: 19px;
+  margin-bottom: 15px;
+  box-shadow: 0 3px 14px rgba(25,50,35,.035);
+}
+
+/* TABS */
 
 .tabs {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  padding: 5px;
-  background: #edf4ef;
-  border-radius: 15px;
-  margin-bottom: 18px;
+  background: #f0f4f1;
+  padding: 4px;
+  border-radius: 11px;
+  gap: 4px;
+  margin-bottom: 22px;
 }
 
 .tab {
-  border: 0;
-  border-radius: 11px;
-  padding: 12px 8px;
+  border: none;
   background: transparent;
-  color: #66756c;
-  font-size: 14px;
+  color: #78847c;
+  border-radius: 8px;
+  padding: 12px 5px;
+  font-size: 13px;
   font-weight: 750;
   cursor: pointer;
 }
 
 .tab.active {
-  background: #fff;
+  background: white;
   color: var(--green);
-  box-shadow: 0 2px 8px rgba(30,45,70,.08);
+  box-shadow: 0 2px 6px rgba(0,0,0,.06);
 }
 
-.field { margin-top: 14px; }
+/* FORM */
+
+.field {
+  margin-bottom: 16px;
+}
 
 label {
   display: block;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 750;
-  margin: 0 0 7px;
+  margin-bottom: 7px;
 }
 
 input, select, textarea {
-  display: block;
   width: 100%;
-  min-height: 48px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 12px 13px;
-  color: var(--ink);
-  background: #fff;
-  font-size: 15px;
+  min-width: 0;
+  display: block;
+  border: 1px solid #e1e8e2;
+  background: #fcfdfc;
+  border-radius: 10px;
+  padding: 12px;
+  color: var(--text);
+  font-size: 13px;
   outline: none;
 }
 
-input:focus, select:focus, textarea:focus {
-  border-color: #00a650;
-  box-shadow: 0 0 0 3px rgba(0,166,80,.10);
+input, select {
+  height: 45px;
 }
 
-input::placeholder, textarea::placeholder {
-  color: #a1a9b8;
+input[type="date"],
+input[type="datetime-local"] {
+  max-width: 100%;
+  min-width: 0;
+  width: 100%;
+  font-size: 13px;
 }
 
 textarea {
   min-height: 82px;
   resize: vertical;
+  line-height: 1.5;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--green2);
+  background: white;
+}
+
+::placeholder {
+  color: #a7b0aa;
 }
 
 .hint {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 10px;
   margin-top: 6px;
 }
 
+/* BUTTON */
+
 .actions {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto;
   gap: 9px;
-  margin-top: 19px;
+  margin-top: 20px;
 }
 
 .btn {
-  border: 0;
-  border-radius: 12px;
-  min-height: 48px;
-  padding: 12px 15px;
+  border: none;
+  border-radius: 9px;
+  min-height: 43px;
+  padding: 10px 14px;
+  font-size: 12px;
   font-weight: 750;
-  font-size: 14px;
   cursor: pointer;
 }
 
-.save {
-  flex: 1;
-  color: #fff;
-  background: #00a650;
+.btn-save {
+  background: var(--green);
+  color: white;
 }
 
-.save.event-save {
-  background: #008a45;
+.btn-export {
+  background: var(--light-green);
+  color: var(--green);
 }
 
-.export {
-  color: #008a45;
-  background: #e5f5eb;
-}
+/* HISTORY */
 
-.btn:active, .tab:active {
-  transform: scale(.985);
-}
-
-.hidden { display: none !important; }
-
-.section-head {
+.history-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 15px;
+  margin-bottom: 16px;
 }
 
-.section-head h2 {
-  margin: 0;
-  font-size: 19px;
-  letter-spacing: -.03em;
+.history-title {
+  font-size: 16px;
+  font-weight: 850;
+  letter-spacing: -.4px;
 }
 
-.count {
+.history-count {
+  font-size: 11px;
   color: var(--muted);
-  font-size: 12px;
-  margin-top: 3px;
+  margin-top: 4px;
 }
 
-.clear {
-  border: 0;
-  border-radius: 10px;
-  padding: 9px 11px;
-  background: var(--red-soft);
+.btn-clear {
+  border: none;
+  background: #fff0ef;
   color: var(--red);
-  font-size: 12px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  font-size: 10px;
   font-weight: 750;
 }
 
 .filters {
   display: flex;
   gap: 7px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .chip {
-  border: 0;
-  border-radius: 999px;
+  background: #f0f3f1;
+  border: none;
+  color: #758078;
   padding: 8px 13px;
-  background: #edf4ef;
-  color: #69786e;
-  font-size: 12px;
+  border-radius: 20px;
+  font-size: 11px;
   font-weight: 750;
   cursor: pointer;
 }
 
 .chip.active {
-  background: #008a45;
-  color: #fff;
+  background: var(--green);
+  color: white;
 }
 
 .entry {
-  padding: 15px 0;
   border-top: 1px solid var(--line);
+  padding: 14px 0;
 }
 
-.entry:first-child { border-top: 0; }
-
-.entry-head {
+.entry-top {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 10px;
+  gap: 8px;
 }
 
 .entry-title {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 800;
-  line-height: 1.4;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 .tag {
   display: inline-block;
-  margin-right: 6px;
-  border-radius: 7px;
   padding: 4px 7px;
+  border-radius: 5px;
   font-size: 9px;
-  letter-spacing: .06em;
-  font-weight: 850;
-  vertical-align: 1px;
+  font-weight: 800;
+  margin-right: 5px;
 }
 
-.tag.rain {
-  color: #008a45;
-  background: #e5f5eb;
+.tag-rain {
+  background: #e9f4ef;
+  color: #007a50;
 }
 
-.tag.event {
-  color: #087746;
-  background: #e8f7ef;
+.tag-event {
+  background: #eeeff8;
+  color: #575b96;
 }
 
 .meta {
+  font-size: 11px;
   color: var(--muted);
-  font-size: 12px;
-  line-height: 1.55;
-  margin-top: 6px;
+  line-height: 1.7;
+  margin-top: 5px;
 }
 
 .note {
-  color: #47594e;
-  font-size: 13px;
-  line-height: 1.5;
-  white-space: pre-line;
   margin-top: 7px;
+  font-size: 12px;
+  color: #59655e;
+  line-height: 1.6;
+  white-space: pre-line;
 }
 
 .delete {
-  border: 0;
-  background: transparent;
-  color: #a0a7b4;
-  font-size: 12px;
+  background: none;
+  border: none;
+  color: #b3bcb5;
+  font-size: 11px;
   padding: 3px;
-  cursor: pointer;
 }
 
 .empty {
   text-align: center;
+  padding: 28px 10px;
+  font-size: 12px;
   color: var(--muted);
-  padding: 26px 8px;
-  font-size: 13px;
 }
 
 .sync {
-  margin-top: 13px;
-  padding: 10px 12px;
-  background: #f3f8f5;
-  border-radius: 11px;
+  background: #f4f7f4;
+  padding: 12px;
+  border-radius: 9px;
+  font-size: 10px;
   color: var(--muted);
-  font-size: 11px;
-  line-height: 1.5;
+  line-height: 1.6;
+  margin-top: 16px;
 }
 
-.sync strong { color: #008a45; }
+.sync strong {
+  color: var(--green);
+}
 
-@media (max-width:390px) {
-  body { padding: 15px 11px 30px; }
-  .card { padding: 17px; border-radius: 17px; }
-  .actions { flex-direction: column; }
-  .actions .btn { width: 100%; }
+.footer {
+  text-align: center;
+  color: #a2aca5;
+  font-size: 9px;
+  letter-spacing: 1px;
+  padding: 10px;
+}
+
+.hidden {
+  display: none !important;
 }
 </style>
 </head>
 
 <body>
-<main class="container">
+<div class="container">
 
-  <div class="topline">
-    <div class="brand">FIELD NOTES</div>
-    <div class="today" id="todayLabel"></div>
-  </div>
+  <header class="header">
+    <div class="logo">FIELD NOTES</div>
+    <div class="date-label" id="todayLabel"></div>
+  </header>
+
+  <section class="intro">
+    <div class="kicker">OPERATIONS DASHBOARD</div>
+    <h1>Rain & Event<br>Tracker</h1>
+    <p class="description">
+      Catat kondisi lapangan dan agenda kegiatan
+      dalam satu tempat.
+    </p>
+  </section>
 
   <section class="card">
-    <h1>Rain & Event<br>Tracker</h1>
-    <p class="subtitle">
-      Catat kondisi lapangan dan agenda kegiatan dalam satu tempat.
-    </p>
 
     <div class="tabs">
-      <button type="button" class="tab active" id="tabRain"
-        onclick="switchTab('hujan')">🌧️ Hujan</button>
+      <button type="button" class="tab active"
+        id="tabRain" onclick="switchTab('hujan')">
+        Hujan
+      </button>
 
-      <button type="button" class="tab" id="tabEvent"
-        onclick="switchTab('event')">📅 Event</button>
+      <button type="button" class="tab"
+        id="tabEvent" onclick="switchTab('event')">
+        Event
+      </button>
     </div>
 
     <!-- FORM HUJAN -->
+
     <form id="rainForm">
 
       <div class="field">
         <label for="rainLokasi">Lokasi / Area</label>
-        <input id="rainLokasi" type="text"
-          placeholder="Contoh: Jl. Kalimantan / Area survei" required>
+        <input id="rainLokasi" required
+          placeholder="Contoh: Jl. Kalimantan / Area survei">
       </div>
 
       <div class="field">
         <label for="rainTanggal">Tanggal kejadian</label>
-        <input id="rainTanggal" type="date" required>
+        <input type="date" id="rainTanggal" required>
         <div class="hint">
           Otomatis mengikuti tanggal hari ini. Bisa diubah manual.
         </div>
@@ -401,33 +447,33 @@ textarea {
       </div>
 
       <div class="actions">
-        <button class="btn save" type="submit">
+        <button class="btn btn-save" type="submit">
           Simpan log hujan
         </button>
-        <button class="btn export" type="button" onclick="exportCSV()">
-          Export CSV
-        </button>
+        <button class="btn btn-export" type="button"
+          onclick="exportCSV()">Export CSV</button>
       </div>
     </form>
 
     <!-- FORM EVENT -->
+
     <form id="eventForm" class="hidden">
 
       <div class="field">
         <label for="eventNama">Nama event / kegiatan</label>
-        <input id="eventNama" type="text"
-          placeholder="Contoh: Kunjungan toko / Gathering" required>
+        <input id="eventNama" required
+          placeholder="Nama kegiatan">
       </div>
 
       <div class="field">
         <label for="eventTanggal">Tanggal & jam event</label>
-        <input id="eventTanggal" type="datetime-local">
+        <input type="datetime-local" id="eventTanggal">
       </div>
 
       <div class="field">
         <label for="eventLokasi">Lokasi event</label>
-        <input id="eventLokasi" type="text"
-          placeholder="Area kota / venue">
+        <input id="eventLokasi"
+          placeholder="Lokasi kegiatan">
       </div>
 
       <div class="field">
@@ -440,99 +486,100 @@ textarea {
       </div>
 
       <div class="field">
-        <label for="eventCatatan">Catatan event</label>
+        <label for="eventCatatan">Catatan</label>
         <textarea id="eventCatatan"
-          placeholder="PIC, perlengkapan, atau catatan penting..."></textarea>
+          placeholder="PIC, perlengkapan, detail kegiatan"></textarea>
       </div>
 
       <div class="actions">
-        <button class="btn save event-save" type="submit">
+        <button class="btn btn-save" type="submit">
           Simpan event
         </button>
-        <button class="btn export" type="button" onclick="exportCSV()">
-          Export CSV
-        </button>
+        <button class="btn btn-export" type="button"
+          onclick="exportCSV()">Export CSV</button>
       </div>
     </form>
 
     <div class="sync" id="syncStatus">
-      <strong>Google Sheets:</strong>
-      belum dihubungkan. Data tetap tersimpan di browser ini.
+      <strong>Google Sheets</strong><br>
+      Belum terhubung. Data tersimpan di browser.
     </div>
+
   </section>
 
-  <!-- RIWAYAT CATATAN -->
+  <!-- RIWAYAT -->
+
   <section class="card">
-    <div class="section-head">
+
+    <div class="history-head">
       <div>
-        <h2>Catatan</h2>
-        <div class="count" id="countText">0 catatan</div>
+        <div class="history-title">Riwayat catatan</div>
+        <div class="history-count" id="countText">
+          0 catatan
+        </div>
       </div>
 
-      <button type="button" class="clear" onclick="clearAll()">
+      <button class="btn-clear" onclick="clearAll()">
         Hapus semua
       </button>
     </div>
 
     <div class="filters">
-      <button type="button" class="chip active"
+      <button class="chip active"
         onclick="setFilter('semua',this)">Semua</button>
-
-      <button type="button" class="chip"
-        onclick="setFilter('hujan',this)">🌧️ Hujan</button>
-
-      <button type="button" class="chip"
-        onclick="setFilter('event',this)">📅 Event</button>
+      <button class="chip"
+        onclick="setFilter('hujan',this)">Hujan</button>
+      <button class="chip"
+        onclick="setFilter('event',this)">Event</button>
     </div>
 
     <div id="listBox"></div>
   </section>
 
-</main>
+  <footer class="footer">
+    FIELD NOTES · GRAB OPERATIONS
+  </footer>
+
+</div>
 
 <script>
-
-// URL GOOGLE APPS SCRIPT
-// Tempel URL Web App /exec di sini nanti.
-const SHEETS_WEB_APP_URL =
-"TEMPEL_URL_WEB_APP_GOOGLE_APPS_SCRIPT_DI_SINI";
-
 const KEY = "tracker_hujan_event_v1";
+
+// Isi setelah Google Apps Script siap
+const SHEETS_WEB_APP_URL = "";
+
 let activeFilter = "semua";
 
-// TANGGAL OTOMATIS
-function localISODate() {
-  const now = new Date();
-  return new Date(
-    now.getTime() - now.getTimezoneOffset() * 60000
-  ).toISOString().slice(0,10);
+// TANGGAL LOKAL
+function localDate() {
+  const d = new Date();
+  d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+  return d.toISOString().slice(0,10);
 }
 
-function formatDate(dateString) {
-  if (!dateString) return "";
-
-  return new Date(dateString + "T00:00:00")
+function formatDate(value) {
+  if (!value) return "";
+  return new Date(value + "T00:00:00")
     .toLocaleDateString("id-ID", {
-      day: "numeric",
-      month: "long",
-      year: "numeric"
+      day:"numeric",
+      month:"short",
+      year:"numeric"
     });
 }
 
-function setTodayDate() {
-  document.getElementById("rainTanggal").value =
-    localISODate();
+function initializeDate() {
+  document.getElementById("rainTanggal").value = localDate();
 
   document.getElementById("todayLabel").textContent =
     new Date().toLocaleDateString("id-ID", {
-      weekday: "short",
-      day: "numeric",
-      month: "short",
-      year: "numeric"
+      weekday:"short",
+      day:"numeric",
+      month:"short",
+      year:"numeric"
     });
 }
 
-// PINDAH TAB
+// TAB
 function switchTab(mode) {
   const rain = mode === "hujan";
 
@@ -549,22 +596,11 @@ function switchTab(mode) {
     .classList.toggle("active", !rain);
 }
 
-// FILTER
-function setFilter(filter, button) {
-  activeFilter = filter;
-
-  document.querySelectorAll(".chip")
-    .forEach(el => el.classList.remove("active"));
-
-  button.classList.add("active");
-  render();
-}
-
-// PENYIMPANAN
+// STORAGE
 function getItems() {
   try {
     return JSON.parse(localStorage.getItem(KEY)) || [];
-  } catch (error) {
+  } catch {
     return [];
   }
 }
@@ -573,23 +609,34 @@ function saveItems(items) {
   localStorage.setItem(KEY, JSON.stringify(items));
 }
 
-function esc(value) {
-  return String(value || "").replace(/[&<>"']/g, char => ({
+function esc(s) {
+  return String(s || "").replace(/[&<>"']/g, c => ({
     "&":"&amp;",
     "<":"&lt;",
     ">":"&gt;",
     '"':"&quot;",
-    "'":"&#039;"
-  })[char]);
+    "'":"&#39;"
+  })[c]);
 }
 
-// TAMPILKAN CATATAN
+// FILTER
+function setFilter(filter, btn) {
+  activeFilter = filter;
+
+  document.querySelectorAll(".chip")
+    .forEach(el => el.classList.remove("active"));
+
+  btn.classList.add("active");
+  render();
+}
+
+// RIWAYAT
 function render() {
   const all = getItems();
 
   const filtered = activeFilter === "semua"
     ? all
-    : all.filter(item => item.tipe === activeFilter);
+    : all.filter(i => i.tipe === activeFilter);
 
   document.getElementById("countText").textContent =
     `${filtered.length} dari ${all.length} catatan`;
@@ -598,7 +645,7 @@ function render() {
 
   if (!filtered.length) {
     box.innerHTML =
-      '<div class="empty">Belum ada catatan di sini.</div>';
+      '<div class="empty">Belum ada data pada kategori ini.</div>';
     return;
   }
 
@@ -606,16 +653,16 @@ function render() {
     const rain = item.tipe === "hujan";
 
     return `
-      <article class="entry">
-        <div class="entry-head">
+      <div class="entry">
+        <div class="entry-top">
           <div class="entry-title">
-            <span class="tag ${rain ? "rain" : "event"}">
+            <span class="tag ${rain ? "tag-rain" : "tag-event"}">
               ${rain ? "HUJAN" : "EVENT"}
             </span>
             ${esc(item.judul)}
           </div>
 
-          <button class="delete" type="button"
+          <button class="delete"
             onclick="deleteById('${esc(item.id)}')">
             Hapus
           </button>
@@ -629,47 +676,38 @@ function render() {
         ${item.catatan
           ? `<div class="note">${esc(item.catatan)}</div>`
           : ""}
-      </article>
+      </div>
     `;
   }).join("");
 }
 
-// KIRIM KE GOOGLE SHEETS
+// GOOGLE SHEETS
 async function sendToSheets(item) {
-
-  if (
-    !SHEETS_WEB_APP_URL ||
-    SHEETS_WEB_APP_URL.includes("TEMPEL_URL")
-  ) {
-    document.getElementById("syncStatus").innerHTML =
-      "<strong>Google Sheets:</strong> belum dihubungkan. Catatan tersimpan di browser.";
-    return;
-  }
+  if (!SHEETS_WEB_APP_URL) return;
 
   try {
     await fetch(SHEETS_WEB_APP_URL, {
-      method: "POST",
-      mode: "no-cors",
-      headers: {
-        "Content-Type": "text/plain;charset=utf-8"
+      method:"POST",
+      mode:"no-cors",
+      headers:{
+        "Content-Type":"text/plain;charset=utf-8"
       },
-      body: JSON.stringify(item)
+      body:JSON.stringify(item)
     });
 
     document.getElementById("syncStatus").innerHTML =
-      "<strong>Google Sheets:</strong> permintaan pengiriman sudah dikirim. Cek spreadsheet.";
+      "<strong>Google Sheets</strong><br>Permintaan sinkronisasi dikirim. Periksa spreadsheet.";
 
-  } catch (error) {
+  } catch(error) {
     document.getElementById("syncStatus").innerHTML =
-      "<strong>Google Sheets:</strong> pengiriman gagal. Periksa koneksi dan URL.";
+      "<strong>Google Sheets</strong><br>Pengiriman gagal. Data lokal tetap tersimpan.";
   }
 }
 
 // SIMPAN HUJAN
 document.getElementById("rainForm")
-.addEventListener("submit", async function(event) {
-
-  event.preventDefault();
+.addEventListener("submit", async function(e) {
+  e.preventDefault();
 
   const lokasi =
     document.getElementById("rainLokasi").value.trim();
@@ -689,25 +727,16 @@ document.getElementById("rainForm")
     document.getElementById("rainCatatan").value.trim();
 
   const item = {
-    id: String(Date.now()) +
-      Math.random().toString(16).slice(2,6),
-
-    tipe: "hujan",
-    judul: `${lokasi} — ${intensitas}`,
-
-    detail:
-      `Tanggal: ${formatDate(tanggal)} • Status: ${status}`,
-
-    dicatat: new Date().toLocaleString("id-ID", {
-      dateStyle: "short",
-      timeStyle: "short"
-    }),
-
+    id:String(Date.now()) + Math.random().toString(16).slice(2,6),
+    tipe:"hujan",
+    judul:`${lokasi} — ${intensitas}`,
+    tanggal,
+    detail:`Tanggal: ${formatDate(tanggal)} • Status: ${status}`,
     catatan,
-    tanggal: formatDate(tanggal),
-    kolom1: lokasi,
-    kolom2: intensitas,
-    kolom3: status
+    dicatat:new Date().toLocaleString("id-ID"),
+    kolom1:lokasi,
+    kolom2:intensitas,
+    kolom3:status
   };
 
   const items = getItems();
@@ -715,7 +744,7 @@ document.getElementById("rainForm")
   saveItems(items);
 
   this.reset();
-  setTodayDate();
+  initializeDate();
   render();
 
   await sendToSheets(item);
@@ -723,16 +752,15 @@ document.getElementById("rainForm")
 
 // SIMPAN EVENT
 document.getElementById("eventForm")
-.addEventListener("submit", async function(event) {
-
-  event.preventDefault();
+.addEventListener("submit", async function(e) {
+  e.preventDefault();
 
   const nama =
     document.getElementById("eventNama").value.trim();
 
   if (!nama) return;
 
-  const rawDate =
+  const raw =
     document.getElementById("eventTanggal").value;
 
   const lokasi =
@@ -744,38 +772,30 @@ document.getElementById("eventForm")
   const catatan =
     document.getElementById("eventCatatan").value.trim();
 
-  const formatted = rawDate
-    ? new Date(rawDate).toLocaleString("id-ID", {
-        dateStyle: "medium",
-        timeStyle: "short"
+  const waktu = raw
+    ? new Date(raw).toLocaleString("id-ID", {
+        dateStyle:"medium",
+        timeStyle:"short"
       })
     : "Belum diatur";
 
-  const detailParts = [
-    `Waktu: ${formatted}`,
-    `Status: ${status}`
-  ];
-
-  if (lokasi) detailParts.push(`Lokasi: ${lokasi}`);
+  const detail = [
+    `Waktu: ${waktu}`,
+    `Status: ${status}`,
+    ...(lokasi ? [`Lokasi: ${lokasi}`] : [])
+  ].join(" • ");
 
   const item = {
-    id: String(Date.now()) +
-      Math.random().toString(16).slice(2,6),
-
-    tipe: "event",
-    judul: nama,
-    detail: detailParts.join(" • "),
-
-    dicatat: new Date().toLocaleString("id-ID", {
-      dateStyle: "short",
-      timeStyle: "short"
-    }),
-
+    id:String(Date.now()) + Math.random().toString(16).slice(2,6),
+    tipe:"event",
+    judul:nama,
+    tanggal:raw,
+    detail,
     catatan,
-    tanggal: formatted,
-    kolom1: lokasi || "-",
-    kolom2: formatted,
-    kolom3: status
+    dicatat:new Date().toLocaleString("id-ID"),
+    kolom1:lokasi || "-",
+    kolom2:waktu,
+    kolom3:status
   };
 
   const items = getItems();
@@ -788,16 +808,10 @@ document.getElementById("eventForm")
   await sendToSheets(item);
 });
 
-// HAPUS SATU CATATAN
+// HAPUS CATATAN
 function deleteById(id) {
-  saveItems(
-    getItems().filter(item => item.id !== id)
-  );
-
+  saveItems(getItems().filter(i => i.id !== id));
   render();
-
-  // Data yang sudah dikirim ke Sheets
-  // tidak otomatis terhapus.
 }
 
 // EXPORT CSV
@@ -805,50 +819,49 @@ function exportCSV() {
   const items = getItems();
 
   if (!items.length) {
-    alert("Belum ada data untuk diunduh.");
+    alert("Belum ada data.");
     return;
   }
 
   const headers = [
     "Waktu Catat",
-    "Tanggal Kejadian / Event",
+    "Tanggal Kejadian",
     "Tipe",
-    "Judul / Nama",
+    "Judul",
     "Lokasi",
     "Intensitas / Jadwal",
     "Status",
     "Catatan"
   ];
 
-  const rows = items.map(item => [
-    item.dicatat,
-    item.tanggal || "",
-    (item.tipe || "").toUpperCase(),
-    item.judul,
-    item.kolom1 || "",
-    item.kolom2 || "",
-    item.kolom3 || "",
-    item.catatan || ""
+  const rows = items.map(i => [
+    i.dicatat,
+    i.tanggal || "",
+    i.tipe.toUpperCase(),
+    i.judul,
+    i.kolom1 || "",
+    i.kolom2 || "",
+    i.kolom3 || "",
+    i.catatan || ""
   ]);
 
-  const csv = [headers, ...rows]
-    .map(row =>
-      row.map(value =>
-        `"${String(value).replace(/"/g, '""')}"`
-      ).join(",")
-    ).join("\n");
+  const csv = [headers,...rows]
+    .map(row => row.map(v =>
+      `"${String(v).replace(/"/g,'""')}"`
+    ).join(","))
+    .join("\n");
 
   const blob = new Blob(
     ["\uFEFF" + csv],
-    { type: "text/csv;charset=utf-8;" }
+    {type:"text/csv;charset=utf-8"}
   );
 
   const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
+  const a = document.createElement("a");
 
-  link.href = url;
-  link.download = "tracker-hujan-event.csv";
-  link.click();
+  a.href = url;
+  a.download = "field-notes-grab.csv";
+  a.click();
 
   URL.revokeObjectURL(url);
 }
@@ -857,16 +870,14 @@ function exportCSV() {
 function clearAll() {
   if (!getItems().length) return;
 
-  if (confirm(
-    "Hapus semua catatan dari browser ini? Data di Google Sheets tidak ikut terhapus."
-  )) {
+  if (confirm("Hapus semua catatan di browser ini?")) {
     localStorage.removeItem(KEY);
     render();
   }
 }
 
-// MULAI
-setTodayDate();
+// START
+initializeDate();
 render();
 
 </script>
