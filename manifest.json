@@ -1,4 +1,3 @@
-
 {
   "name": "Field Notes",
   "short_name": "Field Notes",
@@ -8,9 +7,10 @@
   "theme_color": "#00B14F",
   "icons": [
     {
-      "src": "/icon.svg",
+      "src": "/Grab-g-icon.PNG",
       "sizes": "512x512",
-      "type": "image/svg+xml"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
