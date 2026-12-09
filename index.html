@@ -3,178 +3,315 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Input Data Lapangan</title>
+  <title>Tracker Hujan & Event</title>
   <style>
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; padding: 20px; background: #f4f6f8; color: #1f2937; }
-    .container { max-width: 600px; margin: 0 auto; }
-    .card { background: #ffffff; padding: 18px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 18px; }
-    h1 { font-size: 20px; margin: 0 0 6px; }
-    p.sub { font-size: 13px; color: #6b7280; margin: 0 0 16px; }
-    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; margin-top: 12px; }
+    body { margin: 0; padding: 18px; background: #f3f5f8; color: #111827; }
+    .container { max-width: 640px; margin: 0 auto; }
+    .card { background: #ffffff; padding: 18px; border-radius: 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); margin-bottom: 16px; }
+    h1 { font-size: 21px; margin: 0 0 4px; }
+    .sub { font-size: 13px; color: #6b7280; margin: 0 0 14px; }
+
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .tab-btn {
+      padding: 10px; border-radius: 10px; border: 1px solid #d1d5db;
+      background: #f9fafb; color: #374151; font-weight: 700; font-size: 14px; cursor: pointer;
+    }
+    .tab-btn.active.rain { background: #0284c7; color: #fff; border-color: #0284c7; }
+    .tab-btn.active.event { background: #4f46e5; color: #fff; border-color: #4f46e5; }
+
+    label { display: block; font-size: 13px; font-weight: 600; margin-top: 11px; margin-bottom: 5px; }
     input, select, textarea {
-      width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px;
-      font-size: 15px; background: #fff;
+      width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 9px;
+      font-size: 15px; background: #fff; color: #111827;
     }
-    textarea { min-height: 70px; resize: vertical; }
+    textarea { min-height: 68px; resize: vertical; }
+
     .btn-row { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
-    button {
-      border: none; border-radius: 8px; padding: 11px 16px; font-size: 14px;
-      font-weight: 600; cursor: pointer;
-    }
-    .btn-save { background: #111827; color: #fff; flex: 1; }
+    button { border: none; border-radius: 9px; padding: 11px 15px; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .btn-save-rain { background: #0284c7; color: #fff; flex: 1; }
+    .btn-save-event { background: #4f46e5; color: #fff; flex: 1; }
     .btn-csv { background: #059669; color: #fff; }
-    .btn-clear { background: #fee2e2; color: #991b1b; }
-    .item { border-top: 1px solid #e5e7eb; padding: 12px 0; }
-    .item:first-child { border-top: none; padding-top: 0; }
-    .item-title { font-weight: 700; font-size: 15px; }
-    .item-meta { font-size: 12px; color: #6b7280; margin-top: 3px; }
-    .item-note { font-size: 14px; margin-top: 6px; }
-    .btn-del { background: transparent; color: #dc2626; padding: 4px 8px; font-size: 12px; float: right; }
-    .empty { color: #6b7280; font-size: 14px; text-align: center; padding: 12px 0; }
+    .btn-clear { background: #fee2e2; color: #991b1b; padding: 7px 11px; font-size: 12px; }
+
+    .filter-row { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .chip {
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: #e5e7eb; color: #374151; cursor: pointer; border: none;
+    }
+    .chip.active { background: #111827; color: #fff; }
+
+    .entry { border-top: 1px solid #e5e7eb; padding: 12px 0; }
+    .entry:first-child { border-top: none; padding-top: 2px; }
+    .entry-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .badge {
+      display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px;
+      border-radius: 999px; margin-right: 6px;
+    }
+    .b-rain { background: #e0f2fe; color: #0369a1; }
+    .b-event { background: #e0e7ff; color: #3730a3; }
+    .entry-title { font-weight: 700; font-size: 15px; }
+    .entry-meta { font-size: 12px; color: #6b7280; margin-top: 4px; }
+    .entry-note { font-size: 14px; margin-top: 6px; color: #1f2937; white-space: pre-line; }
+    .btn-del { background: transparent; color: #dc2626; padding: 4px 8px; font-size: 12px; }
+    .empty { text-align: center; color: #6b7280; font-size: 14px; padding: 16px 0; }
+    .hidden { display: none; }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="card">
-      <h1>Form Input Data</h1>
-      <p class="sub">Tersimpan di browser HP ini & bisa diunduh ke CSV.</p>
+      <h1>Tracker Hujan & Event</h1>
+      <p class="sub">Catat kondisi hujan & agenda event langsung dari HP, lalu export CSV kapan saja.</p>
 
-      <form id="dataForm">
-        <label for="nama">Nama Tempat / Item</label>
-        <input type="text" id="nama" placeholder="Contoh: Toko Mahoni" required>
+      <div class="tabs">
+        <button type="button" class="tab-btn rain active" id="tabRain" onclick="switchTab('hujan')">🌧️ Tracker Hujan</button>
+        <button type="button" class="tab-btn event" id="tabEvent" onclick="switchTab('event')">📅 Tracker Event</button>
+      </div>
 
-        <label for="kategori">Kategori</label>
-        <select id="kategori">
-          <option value="Survei">Survei</option>
-          <option value="Merchant">Merchant</option>
-          <option value="Benchmark">Benchmark</option>
-          <option value="Lainnya">Lainnya</option>
+      <!-- FORM HUJAN -->
+      <form id="rainForm">
+        <label for="rainLokasi">Lokasi / Area</label>
+        <input type="text" id="rainLokasi" placeholder="Contoh: Jl. Kalimantan / Kos / Rute Survei" required>
+
+        <label for="rainIntensitas">Intensitas Hujan</label>
+        <select id="rainIntensitas">
+          <option value="Gerimis">Gerimis</option>
+          <option value="Hujan Ringan">Hujan Ringan</option>
+          <option value="Hujan Deras">Hujan Deras</option>
+          <option value="Hujan + Angin">Hujan + Angin</option>
         </select>
 
-        <label for="nilai">Angka / Tarif / Catatan Singkat</label>
-        <input type="text" id="nilai" placeholder="Contoh: 15.000 atau Aktif">
+        <label for="rainStatus">Status Saat Ini</label>
+        <select id="rainStatus">
+          <option value="Sedang Hujan">Sedang Hujan</option>
+          <option value="Sudah Reda">Sudah Reda</option>
+          <option value="Mendung Tebal">Mendung Tebal</option>
+        </select>
 
-        <label for="catatan">Keterangan Tambahan</label>
-        <textarea id="catatan" placeholder="Tulis catatan di sini..."></textarea>
+        <label for="rainCatatan">Catatan (durasi, jalan licin, dll.)</label>
+        <textarea id="rainCatatan" placeholder="Contoh: Mulai jam 15.10, jalan agak licin..."></textarea>
 
         <div class="btn-row">
-          <button type="submit" class="btn-save">Simpan Data</button>
-          <button type="button" class="btn-csv" id="exportBtn">Download CSV</button>
+          <button type="submit" class="btn-save-rain">Simpan Log Hujan</button>
+          <button type="button" class="btn-csv" onclick="exportCSV()">Download CSV</button>
+        </div>
+      </form>
+
+      <!-- FORM EVENT -->
+      <form id="eventForm" class="hidden">
+        <label for="eventNama">Nama Event / Kegiatan</label>
+        <input type="text" id="eventNama" placeholder="Contoh: Kunjungan Toko / Gathering / Rapat" required>
+
+        <label for="eventTanggal">Tanggal & Jam Event</label>
+        <input type="datetime-local" id="eventTanggal">
+
+        <label for="eventLokasi">Lokasi Event</label>
+        <input type="text" id="eventLokasi" placeholder="Contoh: Area Kota / Coffee Shop / Venue">
+
+        <label for="eventStatus">Status Event</label>
+        <select id="eventStatus">
+          <option value="Rencana">Rencana</option>
+          <option value="Berlangsung">Berlangsung</option>
+          <option value="Selesai">Selesai</option>
+        </select>
+
+        <label for="eventCatatan">Catatan Event</label>
+        <textarea id="eventCatatan" placeholder="Detail perlengkapan, PIC, atau catatan penting..."></textarea>
+
+        <div class="btn-row">
+          <button type="submit" class="btn-save-event">Simpan Event</button>
+          <button type="button" class="btn-csv" onclick="exportCSV()">Download CSV</button>
         </div>
       </form>
     </div>
 
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <strong id="countLabel">Data Tersimpan (0)</strong>
-        <button type="button" class="btn-clear" id="clearBtn">Hapus Semua</button>
+        <strong id="countText">Semua Catatan (0)</strong>
+        <button type="button" class="btn-clear" onclick="clearAll()">Hapus Semua</button>
       </div>
-      <div id="listArea"></div>
+
+      <div class="filter-row">
+        <button type="button" class="chip active" data-filter="semua" onclick="setFilter('semua', this)">Semua</button>
+        <button type="button" class="chip" data-filter="hujan" onclick="setFilter('hujan', this)">🌧️ Hujan</button>
+        <button type="button" class="chip" data-filter="event" onclick="setFilter('event', this)">📅 Event</button>
+      </div>
+
+      <div id="listBox"></div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "input_data_vercel_v1";
-    const form = document.getElementById("dataForm");
-    const listArea = document.getElementById("listArea");
-    const countLabel = document.getElementById("countLabel");
+    const KEY = "tracker_hujan_event_v1";
+    let activeFilter = "semua";
 
-    function loadData() {
+    function switchTab(mode) {
+      const isRain = mode === "hujan";
+      document.getElementById("rainForm").classList.toggle("hidden", !isRain);
+      document.getElementById("eventForm").classList.toggle("hidden", isRain);
+      document.getElementById("tabRain").classList.toggle("active", isRain);
+      document.getElementById("tabEvent").classList.toggle("active", !isRain);
+    }
+
+    function setFilter(filter, btnEl) {
+      activeFilter = filter;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      btnEl.classList.add("active");
+      render();
+    }
+
+    function getItems() {
       try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        return JSON.parse(localStorage.getItem(KEY)) || [];
       } catch {
         return [];
       }
     }
 
-    function saveData(items) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    function saveItems(items) {
+      localStorage.setItem(KEY, JSON.stringify(items));
     }
 
-    function render() {
-      const items = loadData();
-      countLabel.textContent = `Data Tersimpan (${items.length})`;
-
-      if (!items.length) {
-        listArea.innerHTML = '<div class="empty">Belum ada data yang diinput.</div>';
-        return;
-      }
-
-      listArea.innerHTML = items.map((item, idx) => `
-        <div class="item">
-          <button class="btn-del" onclick="deleteItem(${idx})">Hapus</button>
-          <div class="item-title">${escapeHtml(item.nama)}</div>
-          <div class="item-meta">${escapeHtml(item.kategori)}${item.nilai ? " • " + escapeHtml(item.nilai) : ""} • ${escapeHtml(item.waktu)}</div>
-          ${item.catatan ? `<div class="item-note">${escapeHtml(item.catatan)}</div>` : ""}
-        </div>
-      `).join("");
-    }
-
-    function deleteItem(index) {
-      const items = loadData();
-      items.splice(index, 1);
-      saveData(items);
-      render();
-    }
-
-    function escapeHtml(str) {
-      return String(str || "")
+    function esc(s) {
+      return String(s || "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
 
-    form.addEventListener("submit", function(e) {
-      e.preventDefault();
-      const nama = document.getElementById("nama").value.trim();
-      const kategori = document.getElementById("kategori").value;
-      const nilai = document.getElementById("nilai").value.trim();
-      const catatan = document.getElementById("catatan").value.trim();
-      if (!nama) return;
+    function render() {
+      const all = getItems();
+      const filtered = activeFilter === "semua" ? all : all.filter(i => i.tipe === activeFilter);
+      document.getElementById("countText").textContent = `Catatan (${filtered.length} / ${all.length})`;
 
-      const items = loadData();
+      const box = document.getElementById("listBox");
+      if (!filtered.length) {
+        box.innerHTML = '<div class="empty">Belum ada data pada kategori ini.</div>';
+        return;
+      }
+
+      box.innerHTML = filtered.map(item => {
+        const isRain = item.tipe === "hujan";
+        const badgeClass = isRain ? "b-rain" : "b-event";
+        const badgeText = isRain ? "HUJAN" : "EVENT";
+        return `
+          <div class="entry">
+            <div class="entry-top">
+              <div>
+                <span class="badge ${badgeClass}">${badgeText}</span>
+                <span class="entry-title">${esc(item.judul)}</span>
+              </div>
+              <button type="button" class="btn-del" onclick="deleteById('${item.id}')">Hapus</button>
+            </div>
+            <div class="entry-meta">${esc(item.detail)} • Dicatat: ${esc(item.dicatat)}</div>
+            ${item.catatan ? `<div class="entry-note">${esc(item.catatan)}</div>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function deleteById(id) {
+      const updated = getItems().filter(i => i.id !== id);
+      saveItems(updated);
+      render();
+    }
+
+    document.getElementById("rainForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const lokasi = document.getElementById("rainLokasi").value.trim();
+      const intensitas = document.getElementById("rainIntensitas").value;
+      const status = document.getElementById("rainStatus").value;
+      const catatan = document.getElementById("rainCatatan").value.trim();
+      if (!lokasi) return;
+
+      const items = getItems();
       items.unshift({
-        nama,
-        kategori,
-        nilai,
+        id: String(Date.now()) + Math.random().toString(16).slice(2, 6),
+        tipe: "hujan",
+        judul: `${lokasi} — ${intensitas}`,
+        detail: `Status: ${status}`,
         catatan,
-        waktu: new Date().toLocaleString("id-ID", { dateStyle: "short", timeStyle: "short" })
+        dicatat: new Date().toLocaleString("id-ID", { dateStyle: "short", timeStyle: "short" }),
+        kolom1: lokasi,
+        kolom2: intensitas,
+        kolom3: status
       });
-      saveData(items);
-      form.reset();
+      saveItems(items);
+      this.reset();
       render();
     });
 
-    document.getElementById("exportBtn").addEventListener("click", function() {
-      const items = loadData();
+    document.getElementById("eventForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const nama = document.getElementById("eventNama").value.trim();
+      const tglRaw = document.getElementById("eventTanggal").value;
+      const lokasi = document.getElementById("eventLokasi").value.trim();
+      const status = document.getElementById("eventStatus").value;
+      const catatan = document.getElementById("eventCatatan").value.trim();
+      if (!nama) return;
+
+      const tglFormatted = tglRaw
+        ? new Date(tglRaw).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" })
+        : "Belum diatur";
+
+      const detailParts = [`Waktu: ${tglFormatted}`, `Status: ${status}`];
+      if (lokasi) detailParts.push(`Lokasi: ${lokasi}`);
+
+      const items = getItems();
+      items.unshift({
+        id: String(Date.now()) + Math.random().toString(16).slice(2, 6),
+        tipe: "event",
+        judul: nama,
+        detail: detailParts.join(" • "),
+        catatan,
+        dicatat: new Date().toLocaleString("id-ID", { dateStyle: "short", timeStyle: "short" }),
+        kolom1: lokasi || "-",
+        kolom2: tglFormatted,
+        kolom3: status
+      });
+      saveItems(items);
+      this.reset();
+      render();
+    });
+
+    function exportCSV() {
+      const items = getItems();
       if (!items.length) {
         alert("Belum ada data untuk diunduh.");
         return;
       }
-      const headers = ["Waktu", "Nama", "Kategori", "Nilai/Catatan Singkat", "Keterangan"];
-      const rows = items.map(i => [i.waktu, i.nama, i.kategori, i.nilai, i.catatan]);
+      const headers = ["Waktu Catat", "Tipe", "Judul / Nama", "Lokasi / Info 1", "Intensitas / Jadwal", "Status", "Catatan"];
+      const rows = items.map(i => [
+        i.dicatat,
+        i.tipe.toUpperCase(),
+        i.judul,
+        i.kolom1 || "",
+        i.kolom2 || "",
+        i.kolom3 || "",
+        i.catatan || ""
+      ]);
       const csv = [headers, ...rows]
-        .map(row => row.map(cell => `"${String(cell || "").replace(/"/g, '""')}"`).join(","))
+        .map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(","))
         .join("\n");
 
       const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "data-input.csv";
+      a.download = "tracker-hujan-event.csv";
       a.click();
       URL.revokeObjectURL(url);
-    });
+    }
 
-    document.getElementById("clearBtn").addEventListener("click", function() {
-      if (!loadData().length) return;
-      if (confirm("Yakin ingin menghapus semua data tersimpan?")) {
-        localStorage.removeItem(STORAGE_KEY);
+    function clearAll() {
+      if (!getItems().length) return;
+      if (confirm("Hapus semua data hujan dan event yang tersimpan di browser ini?")) {
+        localStorage.removeItem(KEY);
         render();
       }
-    });
+    }
 
     render();
   </script>
