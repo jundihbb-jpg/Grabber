@@ -7,7 +7,7 @@
   "theme_color": "#008b5a",
   "icons": [
     {
-      "src": "/icon-grab-g-icon.png",
+      "src": "/grab-g-icon.png",
       "sizes": "192x192",
       "type": "image/png"
     }
