@@ -3,7 +3,7 @@
      width="512" height="512"
      viewBox="0 0 512 512">
   <rect width="512" height="512" fill="#00B14F"/>
-  <image xlink:href="/grab-g-icon.png"
+  <image xlink:href="/Grab-g-icon.png"
          width="512" height="512"
          preserveAspectRatio="xMidYMid meet"/>
 </svg>
